@@ -1,0 +1,6 @@
+# Links this checkout to its Infisical project; it holds IDs, never secret values.
+version: 1
+general:
+    domain: https://secrets.bolens.dev
+secrets-management:
+    project-id: 5e15711b-1593-446a-98ee-d03273876b4a
