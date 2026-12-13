@@ -2,10 +2,25 @@
 
 [Documentation](README.md)
 
-CI runs on Woodpecker only, from [.woodpecker.yml](../.woodpecker.yml). There are no
-GitHub Actions workflows. The pipeline uses the same labels (`linux/amd64`, Docker
-backend), digest-pinned clone plugin, and trigger rules as the sibling suites: pushes
-to `main`, pull requests, and manual runs.
+CI runs on Woodpecker only, from the [.woodpecker](../.woodpecker/) directory. There
+are no GitHub Actions workflows. The layout matches the sibling suites:
+
+- [woodpecker.yml](../.woodpecker/woodpecker.yml) is the Linux gate. Its file name
+  keeps the protected status `ci/woodpecker/pr/woodpecker`. It uses the same labels
+  (`linux/amd64`, Docker backend), digest-pinned clone plugin, and trigger rules as
+  the sibling suites: pushes to `main`, pull requests, manual runs, and cron runs.
+- [windows.yml](../.woodpecker/windows.yml) checks that a Windows/NTFS clone
+  reproduces the committed tree byte-for-byte with LF working files. It runs on a
+  local-backend `windows/amd64` agent for pushes to `main`, pull requests, and
+  manual runs.
+- [macos.yml](../.woodpecker/macos.yml) runs the same checkout check on a
+  local-backend `darwin/amd64` agent, only from the `os-checks` cron or a manual run
+  with `UTILS_OS_CHECKS=1` (or `macos`).
+
+Neither checkout check runs the tools or tests; the product targets GNU/Linux only.
+Both files are kept identical to the sibling suites' copies.
+
+The Linux gate runs these steps:
 
 | Step | Image | Purpose |
 |---|---|---|
@@ -20,8 +35,10 @@ tests start. It also sets `DOCUMENT_UTILS_REQUIRE_BACKENDS=1`, which turns any
 remaining backend skip into a test failure. Local runs without that variable skip
 backend tests visibly instead.
 
-`make check` rejects CI images that are not pinned by `sha256` digest and rejects a
-`.github/workflows` directory.
+`make check` requires `.woodpecker/woodpecker.yml`, rejects a root
+`.woodpecker.yml`, rejects Docker-backend CI images that are not pinned by `sha256`
+digest, and rejects a `.github/workflows` directory. Local-backend pipelines name the
+agent shell in `image:`, so they have no container image to pin.
 
 ## Deliberately omitted
 

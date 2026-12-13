@@ -1,4 +1,5 @@
 # Portable Linux development gate. No host mounts or publishing credentials.
+# The file name keeps the protected status ci/woodpecker/pr/woodpecker.
 labels:
   platform: linux/amd64
   backend: docker
@@ -14,6 +15,7 @@ when:
   - event:
       - pull_request
       - manual
+      - cron
 steps:
   - name: test-python-3-11
     image: docker.io/library/python:3.11-slim-trixie@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79

@@ -45,13 +45,32 @@ def catalog_errors(tools):
 
 
 def ci_pin_errors(path):
-    """Woodpecker images run with repository code, so require immutable digests."""
+    """Docker-backend Woodpecker images run with repository code, so require digests.
+
+    Local-backend pipelines (Windows and macOS checkout checks) name the agent shell
+    in `image:` instead of a container image, so they have nothing to pin.
+    """
     errors = []
     if not path.exists():
         return ["missing " + path.name]
-    for image in re.findall(r"^\s*image:\s*(\S+)", path.read_text(), re.MULTILINE):
+    text = path.read_text()
+    if re.search(r"^\s*backend:\s*local\s*$", text, re.MULTILINE):
+        return errors
+    for image in re.findall(r"^\s*image:\s*(\S+)", text, re.MULTILINE):
         if not re.fullmatch(r"[\w./:-]+@sha256:[0-9a-f]{64}", image):
             errors.append("unpinned CI image: " + image)
+    return errors
+
+
+def woodpecker_errors(root):
+    """Pipelines live in .woodpecker/ like the sibling suites; the main gate is required."""
+    errors = []
+    if (root / ".woodpecker.yml").exists():
+        errors.append("move .woodpecker.yml to .woodpecker/woodpecker.yml")
+    if not (root / ".woodpecker/woodpecker.yml").exists():
+        errors.append("missing .woodpecker/woodpecker.yml")
+    for path in sorted((root / ".woodpecker").glob("*.yml")):
+        errors += ci_pin_errors(path)
     return errors
 
 
@@ -76,7 +95,7 @@ def main():
             target = link.split("#")[0]
             if target and not (path.parent / target).exists():
                 errors.append(f"{path.relative_to(ROOT)}: broken link {target}")
-    errors += ci_pin_errors(ROOT / ".woodpecker.yml")
+    errors += woodpecker_errors(ROOT)
     if (ROOT / ".github/workflows").exists():
         errors.append("CI runs on Woodpecker only; remove .github/workflows")
     for required in ("site/index.html", "site/style.css", "site/app.js", "site/favicon.svg"):
