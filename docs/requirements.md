@@ -3,7 +3,7 @@
 [Documentation](README.md)
 
 GNU/Linux, Bash 4.3+, Python 3.11+, and GNU Make for development shortcuts. No
-third-party Python packages are used. Python 3.11 and 3.14 run in CI. ShellCheck is
+third-party Python packages are used. Python 3.11 and 3.15 run in CI. ShellCheck is
 required for `make check`. Directory publication requires glibc with `renameat2`.
 
 ## Backends per command

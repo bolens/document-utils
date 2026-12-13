@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- CI: the newest-Python lane moves from 3.14 to 3.15; the 3.11 lane, 3.15 lane,
+  and Git clone plugin (2.11.0 to 2.12.1) use current image digests. Pipelines
+  now live in `.woodpecker/`, with Windows and macOS checkout-integrity checks and
+  cron triggers matching the sibling suites.
+
 ## 0.1.0
 
 Initial document-preservation suite: 13 catalog commands for document summaries,

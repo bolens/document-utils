@@ -25,7 +25,7 @@ The Linux gate runs these steps:
 | Step | Image | Purpose |
 |---|---|---|
 | `test-python-3-11` | `python:3.11-slim-trixie` (digest-pinned) | `make check test-all` with every backend installed |
-| `test-python-3-14` | `python:3.14-slim-trixie` (digest-pinned) | same, on the newest supported Python |
+| `test-python-3-15` | `python:3.15-slim-trixie` (digest-pinned) | same, on the newest supported Python |
 
 Each step installs qpdf, Ghostscript with URW base fonts, Poppler utilities,
 LibreOffice Writer (no GUI), DejaVu fonts, ShellCheck, Git, and Make, then runs
