@@ -1,0 +1,173 @@
+[
+  {
+    "name": "document-summary",
+    "operation": "summary",
+    "description": "Summarize document counts, byte sizes, empty files, and types without reading contents.",
+    "category": "library",
+    "mode": "read",
+    "extensions": [
+      ".pdf",
+      ".epub",
+      ".odt",
+      ".ods",
+      ".odp",
+      ".odg",
+      ".doc",
+      ".docx",
+      ".xls",
+      ".xlsx",
+      ".ppt",
+      ".pptx",
+      ".rtf",
+      ".txt",
+      ".md",
+      ".markdown",
+      ".rst",
+      ".csv",
+      ".tsv",
+      ".html",
+      ".htm",
+      ".xml",
+      ".djvu",
+      ".ps",
+      ".tex"
+    ]
+  },
+  {
+    "name": "hash-manifest",
+    "operation": "manifest",
+    "description": "Print a JSON SHA-256 manifest for the input tree.",
+    "category": "library",
+    "mode": "read"
+  },
+  {
+    "name": "hash-verify",
+    "operation": "hash-verify",
+    "description": "Verify file presence and hashes against a JSON manifest.",
+    "category": "library",
+    "mode": "read"
+  },
+  {
+    "name": "pdf-verify",
+    "operation": "pdf-verify",
+    "description": "Check PDF structure and stream encoding with qpdf.",
+    "category": "audit",
+    "mode": "read",
+    "extensions": [
+      ".pdf"
+    ]
+  },
+  {
+    "name": "pdf-info",
+    "operation": "pdf-info",
+    "description": "Print PDF document metadata reported by pdfinfo.",
+    "category": "audit",
+    "mode": "read",
+    "extensions": [
+      ".pdf"
+    ]
+  },
+  {
+    "name": "pdf-fonts",
+    "operation": "pdf-fonts",
+    "description": "List PDF fonts and report fonts that are not embedded.",
+    "category": "audit",
+    "mode": "read",
+    "extensions": [
+      ".pdf"
+    ]
+  },
+  {
+    "name": "text-encoding-audit",
+    "operation": "text-audit",
+    "description": "Report invalid UTF-8, byte order marks, NUL bytes, and mixed line endings.",
+    "category": "audit",
+    "mode": "read",
+    "extensions": [
+      ".txt",
+      ".md",
+      ".markdown",
+      ".rst",
+      ".csv",
+      ".tsv"
+    ]
+  },
+  {
+    "name": "epub-verify",
+    "operation": "epub-verify",
+    "description": "Verify EPUB container layout, member checksums, and package manifest references.",
+    "category": "audit",
+    "mode": "read",
+    "extensions": [
+      ".epub"
+    ]
+  },
+  {
+    "name": "office-to-pdf",
+    "operation": "office-to-pdf",
+    "description": "Convert office documents to PDF with headless LibreOffice and verify the result.",
+    "category": "conversion",
+    "mode": "write",
+    "suffix": "pdf",
+    "extensions": [
+      ".odt",
+      ".ods",
+      ".odp",
+      ".odg",
+      ".doc",
+      ".docx",
+      ".xls",
+      ".xlsx",
+      ".ppt",
+      ".pptx",
+      ".rtf"
+    ]
+  },
+  {
+    "name": "pdf-to-pdfa",
+    "operation": "pdf-to-pdfa",
+    "description": "Convert PDF to PDF/A-2b with Ghostscript and verify identification and page count.",
+    "category": "conversion",
+    "mode": "write",
+    "suffix": "pdfa.pdf",
+    "extensions": [
+      ".pdf"
+    ]
+  },
+  {
+    "name": "text-to-utf8",
+    "operation": "text-to-utf8",
+    "description": "Re-encode text as UTF-8 without a byte order mark, preserving line endings.",
+    "category": "conversion",
+    "mode": "write",
+    "extensions": [
+      ".txt",
+      ".md",
+      ".markdown",
+      ".rst",
+      ".csv",
+      ".tsv"
+    ]
+  },
+  {
+    "name": "pdf-merge",
+    "operation": "merge",
+    "description": "Merge PDFs in argument order into one verified PDF.",
+    "category": "pdf",
+    "mode": "write",
+    "extensions": [
+      ".pdf"
+    ]
+  },
+  {
+    "name": "pdf-split",
+    "operation": "split",
+    "description": "Split a PDF into a new directory of verified single-page PDFs.",
+    "category": "pdf",
+    "mode": "write",
+    "suffix": "pages",
+    "extensions": [
+      ".pdf"
+    ]
+  }
+]
