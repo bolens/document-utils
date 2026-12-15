@@ -96,8 +96,16 @@ def main():
             if target and not (path.parent / target).exists():
                 errors.append(f"{path.relative_to(ROOT)}: broken link {target}")
     errors += woodpecker_errors(ROOT)
-    if (ROOT / ".github/workflows").exists():
-        errors.append("CI runs on Woodpecker only; remove .github/workflows")
+    # CI runs on Woodpecker only. The pull request labeler is the one GitHub
+    # Actions workflow allowed: it applies labels and runs no checks.
+    workflows = ROOT / ".github/workflows"
+    if workflows.exists():
+        extra = sorted(p.name for p in workflows.iterdir() if p.name != "pr-labeler.yml")
+        if extra:
+            errors.append(
+                "CI runs on Woodpecker only; remove .github/workflows/"
+                + ", .github/workflows/".join(extra)
+            )
     for required in ("site/index.html", "site/style.css", "site/app.js", "site/favicon.svg"):
         if not (ROOT / required).exists():
             errors.append("missing " + required)

@@ -2,8 +2,10 @@
 
 [Documentation](README.md)
 
-CI runs on Woodpecker only, from the [.woodpecker](../.woodpecker/) directory. There
-are no GitHub Actions workflows. The layout matches the sibling suites:
+CI runs on Woodpecker only, from the [.woodpecker](../.woodpecker/) directory. The
+only GitHub Actions workflow, [pr-labeler.yml](../.github/workflows/pr-labeler.yml),
+labels same-repository pull requests by changed area from `.github/labeler.yml`;
+it runs no checks. The layout matches the sibling suites:
 
 - [woodpecker.yml](../.woodpecker/woodpecker.yml) is the Linux gate. Its file name
   keeps the protected status `ci/woodpecker/pr/woodpecker`. It uses the same labels
@@ -37,8 +39,9 @@ backend tests visibly instead.
 
 `make check` requires `.woodpecker/woodpecker.yml`, rejects a root
 `.woodpecker.yml`, rejects Docker-backend CI images that are not pinned by `sha256`
-digest, and rejects a `.github/workflows` directory. Local-backend pipelines name the
-agent shell in `image:`, so they have no container image to pin.
+digest, and rejects any GitHub Actions workflow other than `pr-labeler.yml`.
+Local-backend pipelines name the agent shell in `image:`, so they have no container
+image to pin.
 
 ## Deliberately omitted
 
